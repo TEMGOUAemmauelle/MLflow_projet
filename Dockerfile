@@ -1,17 +1,18 @@
 # Utiliser une image de base Python
-FROM python :3.9 - slim 
+FROM python:3.9-slim
 
-# D f i n i r le r p e r t o i r e de travail
-WORKDIR / app
+# Définir le répertoire de travail
+WORKDIR /app
 
-# Copier le fichier des d p e n d a n c e s et les installer
+# Copier le fichier des dépendances et les installer
 COPY requirements.txt .
-RUN pip install --no - cache - dir -r requirements . txt
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Copier le reste de l ’ application
+# Copier le reste de l'application
 COPY . .
 
-# Exposer le port de l ’ application Flask
+# Exposer le port de l'application Flask
 EXPOSE 5000
-# Commande pour d m a r r e r l ’ application
-CMD [ " python " , " app . py " ]
+
+# Commande pour démarrer l'application
+CMD ["python", "app.py"]

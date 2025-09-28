@@ -1,1 +1,7 @@
 mon_env/
+.env
+*.pyc
+__pycache__/
+*.log
+.DS_Store
+*.tmp
